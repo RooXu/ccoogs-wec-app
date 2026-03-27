@@ -26,6 +26,13 @@ extends Node2D
 		frequency = value
 		_update_surface_preview()
 		queue_redraw()
+
+@export var wave_number: float = 0.08:
+	set(value):
+		wave_number = value
+		_update_surface_preview()
+		queue_redraw()
+
 @export var phase: float = 0.0:
 	set(value):
 		phase = value
@@ -67,7 +74,7 @@ func _process(delta: float) -> void:
 	var t := Time.get_ticks_msec() / 10
 	for x in range(cols):
 		var px := x * cell_size
-		surface[x] = baseline_y + amplitude * sin(frequency * t * time_scale - frequency*px+ phase)
+		surface[x] = baseline_y + amplitude * sin(frequency * t * time_scale - wave_number*px+ phase)
 	queue_redraw()
 
 func sample_surface_height_at_global_x(global_x: float) -> float:
@@ -109,4 +116,4 @@ func _update_surface_preview() -> void:
 		return
 	for x in range(cols):
 		var px := x * cell_size
-		surface[x] = baseline_y + amplitude * sin(frequency * px + phase)
+		surface[x] = baseline_y + amplitude * sin(wave_number * px + phase)
