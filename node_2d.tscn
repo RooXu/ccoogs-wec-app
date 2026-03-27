@@ -19,12 +19,12 @@ baseline_y = 250.0
 depth = 650.0
 
 [node name="Point_Absorber" type="Node2D" parent="." unique_id=1475989029]
-position = Vector2(450, 282.2428)
+position = Vector2(450, 287.0871)
 script = ExtResource("2_0e48y")
 fluid_path = NodePath("../Fluid")
-bouy = 0.03856466674804688
+bouy = 0.15000000000000002
 grav = 0.1
-velocity = 0.0055663149701518574
+velocity = 0.1219678142630233
 drag = 0.01
 virt_drum_size = 50.0
 
@@ -87,3 +87,19 @@ layout_mode = 2
 script = ExtResource("3_epypp")
 fluid_path = NodePath("../../Fluid")
 property_name = &"amplitude"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1999960324]
+offset_left = 680.0
+offset_top = 26.0
+offset_right = 936.0
+offset_bottom = 86.0
+
+[node name="Temp_DrumSize" type="Label" parent="VBoxContainer" unique_id=1214197594]
+layout_mode = 2
+text = "Virtual Drum Size <WIP>"
+
+[node name="DrumSize_Slider" type="HSlider" parent="VBoxContainer" unique_id=1949160451]
+layout_mode = 2
+script = ExtResource("3_epypp")
+fluid_path = NodePath("../../Point_Absorber")
+property_name = &"virt_drum_size"

@@ -6,7 +6,6 @@ var fluid
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	fluid = get_node(fluid_path)
-	fluid.frequency = 0.08
 	value = fluid.get(property_name)
 	
 
