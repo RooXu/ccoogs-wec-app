@@ -8,7 +8,6 @@ extends Node2D
 		_resize_surface()
 		_update_surface_preview()
 		queue_redraw() 
-	
 @export var cell_size: float = 8.0:
 	set(value):
 		cell_size = value
@@ -49,18 +48,23 @@ extends Node2D
 		depth = value
 		_update_surface_preview()
 		queue_redraw()
+		
+@export var area2d_path: NodePath 
+@export var collision2d_path: NodePath 
+@export var globals_path : NodePath
+
+var globals
+var area2d 
+var collision2d 
 
 var surface: PackedFloat32Array
 
-func _enter_tree() -> void:
-	print("ENTER TREE")
-	_resize_surface()
-	_update_surface_preview()
-	queue_redraw()
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	print("Ready Fired")
+	globals = get_node(globals_path) 
+	area2d = get_node(area2d_path) 
+	collision2d = get_node(collision2d_path) 
+	
 	_resize_surface() 
 	_update_surface_preview()
 	queue_redraw()
@@ -71,10 +75,13 @@ func _resize_surface() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	time_scale = globals.t_scale 
 	var t := Time.get_ticks_msec() / 10
 	for x in range(cols):
 		var px := x * cell_size
 		surface[x] = baseline_y + amplitude * sin(frequency * t * time_scale - wave_number*px+ phase)
+
+	_update_collision_polygon() 
 	queue_redraw()
 
 func sample_surface_height_at_global_x(global_x: float) -> float:
@@ -87,10 +94,9 @@ func is_point_underwater(global_pos: Vector2) -> bool:
 	var gx := clampi(int(floor(local_pos.x / cell_size)), 0, cols - 1)
 	return local_pos.y > surface[gx]
 	
-
-func _draw() -> void:
+func _build_water_polygon() -> PackedVector2Array: 
 	if surface.is_empty():
-		return
+		return [-1]
 	var points := PackedVector2Array()
 
 	# top edge of the water
@@ -100,15 +106,20 @@ func _draw() -> void:
 	# close the polygon at the bottom-right and bottom-left
 	points.append(Vector2((cols - 1) * cell_size,  depth))
 	points.append(Vector2(0.0,  depth))
+	return points
 
+func _draw() -> void:
+	var points = _build_water_polygon()
 	draw_polygon(points, [Color(0.2, 0.45, 0.9, 0.8)])
-
 	# optional surface line
 	var surface_points := PackedVector2Array()
 	for x in range(cols):
 		surface_points.append(Vector2(x * cell_size, surface[x]))
 
 	draw_polyline(surface_points, Color(0.8, 0.95, 1.0), 2.0, true)
+
+func _update_collision_polygon() ->void: 
+	collision2d.polygon = _build_water_polygon() 
 	
 func _update_surface_preview() -> void:
 	if !Engine.is_editor_hint():
