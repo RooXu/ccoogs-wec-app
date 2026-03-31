@@ -1,39 +1,66 @@
 [gd_scene format=3 uid="uid://b1owudsitlyyf"]
 
+[ext_resource type="Script" uid="uid://dsa2acdh86c4t" path="res://global_vars.gd" id="1_0hol4"]
 [ext_resource type="Script" uid="uid://13cnr6owdd1l" path="res://fluidv0.gd" id="1_wtcfe"]
 [ext_resource type="Script" uid="uid://wftv0j6gcju3" path="res://point_absorber.gd" id="2_0e48y"]
-[ext_resource type="Script" uid="uid://soe7cbw3e7hp" path="res://wave_freq_slider.gd" id="3_epypp"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_0e48y"]
+[ext_resource type="Script" uid="uid://cov08j4ndlvui" path="res://point_absorber_label.gd" id="4_q6r6c"]
+[ext_resource type="Script" uid="uid://dgdfoj2mhelth" path="res://slider_scripts.gd" id="5_q6r6c"]
 
 [node name="Node2D" type="Node2D" unique_id=933837638]
+
+[node name="globals" type="Node" parent="." unique_id=1363351351]
+script = ExtResource("1_0hol4")
+t_scale = 0.01
 
 [node name="Fluid" type="Node2D" parent="." unique_id=878765189]
 position = Vector2(1, 0)
 script = ExtResource("1_wtcfe")
 cols = 145
 amplitude = 20.0
-frequency = 0.1
-wave_number = 0.01
+frequency = 1.0
+wave_number = 0.09
+time_scale = 0.01
 baseline_y = 250.0
 depth = 650.0
+area2d_path = NodePath("Area2D")
+collision2d_path = NodePath("Area2D/CollisionPolygon2D")
+globals_path = NodePath("../globals")
+
+[node name="Area2D" type="Area2D" parent="Fluid" unique_id=1892551377]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Fluid/Area2D" unique_id=970815962]
+visible = false
+position = Vector2(-0.924942, 1.0000076)
+scale = Vector2(1.0002171, 0.9999999)
+polygon = PackedVector2Array(0, 230.09201, 8, 236.29659, 16, 249.30338, 24, 262.65598, 32, 269.7263, 40, 267.0047, 48, 255.84218, 56, 241.77966, 64, 231.79764, 72, 230.85106, 80, 239.40979, 88, 253.22539, 96, 265.43994, 104, 269.99026, 112, 264.61768, 120, 251.98903, 128, 238.37305, 136, 230.52855, 144, 232.34946, 152, 242.9319, 160, 257.02286, 168, 267.62775, 176, 269.48242, 184, 261.66626, 192, 248.0591, 200, 235.41536, 208, 230.01129, 216, 234.52937, 224, 246.72691, 232, 260.54916, 240, 269.13495, 248, 268.22235, 256, 258.2644, 264, 244.20409, 272, 233.02081, 280, 230.26581, 288, 237.30663, 296, 250.6483, 304, 263.66815, 312, 269.9033, 320, 266.25867, 328, 254.54343, 336, 240.57288, 344, 231.28185, 352, 231.28229, 360, 240.57399, 368, 254.54466, 376, 266.2594, 384, 269.90317, 392, 263.66724, 400, 250.64703, 408, 237.30565, 416, 230.2656, 424, 233.02148, 432, 244.20529, 440, 258.26553, 448, 268.22287, 456, 269.13458, 464, 260.5481, 472, 246.72566, 480, 234.52858, 488, 230.01132, 496, 235.41623, 504, 248.06035, 512, 261.6673, 520, 269.48273, 528, 267.62717, 536, 257.02167, 544, 242.93071, 552, 232.34886, 560, 230.52884, 568, 238.37408, 576, 251.99028, 584, 264.61853, 592, 269.99033, 600, 265.43912, 608, 253.22414, 616, 239.40872, 624, 230.8507, 632, 231.79816, 640, 241.78082, 648, 255.84338, 656, 267.00537, 664, 269.72607, 672, 262.655, 680, 249.30211, 688, 236.29567, 696, 230.09189, 704, 233.77026, 712, 245.5049, 720, 259.47086, 728, 268.73557, 736, 268.70016, 744, 259.38223, 752, 245.40704, 760, 233.71175, 768, 230.10176, 776, 236.36903, 784, 249.40256, 792, 262.73264, 800, 269.7424, 808, 266.95224, 816, 255.7472, 824, 241.6893, 832, 231.75674, 840, 230.87993, 848, 239.4941, 856, 253.32327, 864, 265.5028, 872, 269.98694, 880, 264.54977, 888, 251.89026, 896, 238.29245, 904, 230.50613, 912, 232.39635, 920, 243.02481, 928, 257.1157, 936, 267.6744, 944, 269.45978, 952, 261.5855, 960, 247.96036, 968, 235.34764, 976, 230.0082, 984, 234.59245, 992, 246.82484, 1000, 260.63333, 1008, 269.16357, 1016, 268.1812, 1024, 258.17392, 1032, 244.10919, 1040, 232.96858, 1048, 230.28218, 1056, 237.38347, 1064, 250.74747, 1072, 263.74042, 1080, 269.9128, 1088, 266.20068, 1096, 254.44673, 1104, 240.48547, 1112, 231.24712, 1120, 231.31747, 1128, 240.66162, 1136, 254.64124, 1144, 266.317, 1152, 269.8932, 1152, 650, 0, 650)
 
 [node name="Point_Absorber" type="Node2D" parent="." unique_id=1475989029]
-position = Vector2(450, 287.0871)
+position = Vector2(500, 252.93625)
 script = ExtResource("2_0e48y")
 fluid_path = NodePath("../Fluid")
-bouy = 0.15000000000000002
-grav = 0.1
-velocity = 0.1219678142630233
-drag = 0.01
-virt_drum_size = 50.0
+global_var_path = NodePath("../globals")
+Fbouy = 10.000757407928466
+grav = 9.81
+velocity = 0.1289349330551673
+mass = 500.0
+position_irl_x = 5.0
+position_irl_y = 2.5293625074216024
 
-[node name="Sprite2D" type="Sprite2D" parent="Point_Absorber" unique_id=1793291701]
-position = Vector2(2.0000153, -1.7336731)
-scale = Vector2(94.5, 136.08755)
-texture = SubResource("PlaceholderTexture2D_0e48y")
+[node name="Label" type="Label" parent="Point_Absorber" unique_id=1865614033]
+offset_left = 10.0
+offset_top = -119.676636
+offset_right = 189.0
+offset_bottom = -96.676636
+text = "0.0"
+script = ExtResource("4_q6r6c")
+
+[node name="Area2D" type="Area2D" parent="Point_Absorber" unique_id=1425020912]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Point_Absorber/Area2D" unique_id=2078784534]
+polygon = PackedVector2Array(-50, -50, 50, -50, 50, 50, -50, 50)
 
 [node name="FluidControlPanel" type="VBoxContainer" parent="." unique_id=1064774294]
+offset_left = 18.0
 offset_top = 4.0
 offset_right = 389.0
 offset_bottom = 157.0
@@ -45,14 +72,14 @@ text = "Frequency"
 [node name="Frequency_Slider" type="HSlider" parent="FluidControlPanel" unique_id=546980900]
 layout_mode = 2
 min_value = 0.01
-max_value = 0.1
+max_value = 5.0
 step = 0.001
 value = 0.01
 tick_count = 10
 ticks_on_borders = true
 ticks_position = 3
-script = ExtResource("3_epypp")
-fluid_path = NodePath("../../Fluid")
+script = ExtResource("5_q6r6c")
+obj_path = NodePath("../../Fluid")
 property_name = &"frequency"
 
 [node name="Wave_Sep1" type="HSeparator" parent="FluidControlPanel" unique_id=536916239]
@@ -71,8 +98,8 @@ value = 0.01
 tick_count = 10
 ticks_on_borders = true
 ticks_position = 3
-script = ExtResource("3_epypp")
-fluid_path = NodePath("../../Fluid")
+script = ExtResource("5_q6r6c")
+obj_path = NodePath("../../Fluid")
 property_name = &"wave_number"
 
 [node name="Wave_Sep2" type="HSeparator" parent="FluidControlPanel" unique_id=88857657]
@@ -84,22 +111,73 @@ text = "Wave Amplitude"
 
 [node name="WaveAmp_Slider" type="HSlider" parent="FluidControlPanel" unique_id=1906029592]
 layout_mode = 2
-script = ExtResource("3_epypp")
-fluid_path = NodePath("../../Fluid")
+script = ExtResource("5_q6r6c")
+obj_path = NodePath("../../Fluid")
 property_name = &"amplitude"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1999960324]
-offset_left = 680.0
-offset_top = 26.0
-offset_right = 936.0
-offset_bottom = 86.0
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=108324783]
+offset_left = 787.0
+offset_top = -5.0
+offset_right = 1112.0
+offset_bottom = 485.0
 
-[node name="Temp_DrumSize" type="Label" parent="VBoxContainer" unique_id=1214197594]
+[node name="MassLab" type="Label" parent="VBoxContainer" unique_id=1354308514]
 layout_mode = 2
-text = "Virtual Drum Size <WIP>"
+text = "Mass (kg)"
 
-[node name="DrumSize_Slider" type="HSlider" parent="VBoxContainer" unique_id=1949160451]
+[node name="MassSlider" type="HSlider" parent="VBoxContainer" unique_id=1023132399]
 layout_mode = 2
-script = ExtResource("3_epypp")
-fluid_path = NodePath("../../Point_Absorber")
-property_name = &"virt_drum_size"
+min_value = 1000.0
+max_value = 2000.0
+step = 50.0
+value = 1000.0
+script = ExtResource("5_q6r6c")
+obj_path = NodePath("../../Point_Absorber")
+property_name = &"mass"
+
+[node name="Sep1" type="HSeparator" parent="VBoxContainer" unique_id=683854186]
+layout_mode = 2
+
+[node name="WidthLab" type="Label" parent="VBoxContainer" unique_id=511445518]
+layout_mode = 2
+text = "Width (m)"
+
+[node name="WidthSlider" type="HSlider" parent="VBoxContainer" unique_id=1988402382]
+layout_mode = 2
+max_value = 10.0
+step = 0.1
+script = ExtResource("5_q6r6c")
+obj_path = NodePath("../../Point_Absorber")
+property_name = &"width"
+
+[node name="Sep2" type="HSeparator" parent="VBoxContainer" unique_id=1254645736]
+layout_mode = 2
+
+[node name="HeightLab" type="Label" parent="VBoxContainer" unique_id=348634342]
+layout_mode = 2
+text = "Height (m)"
+
+[node name="HeightSlider" type="HSlider" parent="VBoxContainer" unique_id=661001263]
+layout_mode = 2
+max_value = 10.0
+step = 0.1
+script = ExtResource("5_q6r6c")
+obj_path = NodePath("../../Point_Absorber")
+property_name = &"height"
+
+[node name="Sep3" type="HSeparator" parent="VBoxContainer" unique_id=1068174948]
+layout_mode = 2
+
+[node name="PTOLab" type="Label" parent="VBoxContainer" unique_id=1984893942]
+layout_mode = 2
+text = "Power Takeoff Coefficient (N.s/m)"
+
+[node name="PTOSlider" type="HSlider" parent="VBoxContainer" unique_id=616137880]
+layout_mode = 2
+max_value = 5000.0
+script = ExtResource("5_q6r6c")
+obj_path = NodePath("../../Point_Absorber")
+property_name = &"pto_drag"
+
+[node name="Sep4" type="HSeparator" parent="VBoxContainer" unique_id=60507188]
+layout_mode = 2
