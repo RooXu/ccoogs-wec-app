@@ -1,4 +1,3 @@
-@tool 
 extends Node2D
 
 @export var cols: int = 120:
@@ -6,47 +5,39 @@ extends Node2D
 		cols = value 
 		print("setter fired")
 		_resize_surface()
-		_update_surface_preview()
 		queue_redraw() 
 @export var cell_size: float = 8.0:
 	set(value):
 		cell_size = value
-		_update_surface_preview()
 		queue_redraw()
 		
-@export var amplitude: float = 30.0:
+@export var amplitude: float = 30.0: #meters
 	set(value):
 		amplitude = value
-		_update_surface_preview()
 		queue_redraw()
 
-@export var frequency: float = 0.08:
+@export var wave_period: float = 20: #seconds
 	set(value):
-		frequency = value
-		_update_surface_preview()
+		wave_period = value
 		queue_redraw()
 
-@export var wave_number: float = 0.08:
+@export var wave_length: float = 3: #meters
 	set(value):
-		wave_number = value
-		_update_surface_preview()
+		wave_length = value
 		queue_redraw()
 
 @export var phase: float = 0.0:
 	set(value):
 		phase = value
-		_update_surface_preview()
 		queue_redraw()
 @export var time_scale: float = 1.0
 @export var baseline_y: float = 120.0:
 	set(value):
 		baseline_y = value
-		_update_surface_preview()
 		queue_redraw()
 @export var depth: float = 200.0:
 	set(value):
 		depth = value
-		_update_surface_preview()
 		queue_redraw()
 		
 @export var area2d_path: NodePath 
@@ -57,29 +48,40 @@ var globals
 var area2d 
 var collision2d 
 
+var power_density : float
+
 var surface: PackedFloat32Array
 
+var dt : float # in seconds (usually 0.1 s or less for numerical stability)
+var t : float 
 
 func _ready() -> void:
 	globals = get_node(globals_path) 
 	area2d = get_node(area2d_path) 
 	collision2d = get_node(collision2d_path) 
 	
+	dt = globals.t_scale
+	t = 0.0
+	
 	_resize_surface() 
-	_update_surface_preview()
 	queue_redraw()
 	
 func _resize_surface() -> void:
 	surface = PackedFloat32Array()
 	surface.resize(cols)
+	
+func surface_model(t : float,x : float) -> float: 
+	var out = baseline_y + amplitude/globals.y_scale * sin(2*PI * (t/wave_period - x/(wave_length/globals.x_scale)) + phase)
+	return out
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	power_density = (globals.density_water_irl * globals.gravity / (16)) * ((amplitude*2)**2 * wave_length/wave_period)
 	time_scale = globals.t_scale 
-	var t := Time.get_ticks_msec() / 10
+	t += dt
 	for x in range(cols):
 		var px := x * cell_size
-		surface[x] = baseline_y + amplitude * sin(frequency * t * time_scale - wave_number*px+ phase)
+		surface[x] = surface_model(t,px)
 
 	_update_collision_polygon() 
 	queue_redraw()
@@ -121,10 +123,3 @@ func _draw() -> void:
 func _update_collision_polygon() ->void: 
 	collision2d.polygon = _build_water_polygon() 
 	
-func _update_surface_preview() -> void:
-	if !Engine.is_editor_hint():
-		print("PROCESS NOT IN EDITOR")
-		return
-	for x in range(cols):
-		var px := x * cell_size
-		surface[x] = baseline_y + amplitude * sin(wave_number * px + phase)
