@@ -1,4 +1,3 @@
-@tool
 extends Label
 
 var counter := 0
