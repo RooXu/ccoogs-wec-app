@@ -1,4 +1,5 @@
-extends HSlider
+
+extends Slider
 
 @export var obj_path : NodePath 
 var obj
