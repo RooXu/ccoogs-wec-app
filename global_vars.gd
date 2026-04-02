@@ -1,4 +1,3 @@
-@tool
 extends Node
 
 @export var gravity : float = 9.81 # m/s 
