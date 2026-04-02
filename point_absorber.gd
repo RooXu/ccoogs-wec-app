@@ -1,8 +1,7 @@
-@tool
 extends Node2D
 var fluid
 var fluid_drag
-@onready var global_vars: Node= $"../globals"
+@onready var global_vars: Node = $"../globals"
 var dt
 var total_area 
 
@@ -27,42 +26,10 @@ var total_area
 @export var width: float = 1:
 	set(value):
 		width = value
-		var render_width = value/global_vars.x_scale
-		var render_height = height/global_vars.y_scale
-		var topl = Vector2(-render_width/2,-render_height/2)
-		var topr = Vector2(render_width/2,-render_height/2)
-		var botr = Vector2(render_width/2,render_height/2)
-		var botl = Vector2(-render_width/2,render_height/2)
-		var pts: = PackedVector2Array([topl,topr,botr,botl])
-		$Area2D/CollisionPolygon2D.polygon=pts
-
 
 @export var height: float = 1:
 	set(value):
 		height = value
-		var render_width = width/global_vars.x_scale
-		var render_height =value/global_vars.y_scale
-		var topl = Vector2(-render_width/2,-render_height/2)
-		var topr = Vector2(render_width/2,-render_height/2)
-		var botr = Vector2(render_width/2,render_height/2)
-		var botl = Vector2(-render_width/2,render_height/2)
-		var pts: = PackedVector2Array([topl,topr,botr,botl])
-		$Area2D/CollisionPolygon2D.polygon=pts
-		print("ho")
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	fluid = get_node(fluid_path)
-	global_vars = get_node(global_var_path)
-	grav = global_vars.gravity
-	dt = global_vars.t_scale 
-	total_area = polygon_area(hull_poly.polygon)
-	fluid_drag = 0.5*global_vars.density_water_irl*2*polygon_width(hull_poly.polygon)*global_vars.x_scale
-	width = polygon_width(hull_poly.polygon)*global_vars.x_scale
-	height = polygon_height(hull_poly.polygon)*global_vars.y_scale 
-	position_irl_x = global_position.x * global_vars.x_scale 
-	position_irl_y = global_position.y * global_vars.y_scale 
-	velocity = 0.0 
 
 func get_child_polygon_in_parent_space() -> PackedVector2Array:
 	var pts := hull_poly.polygon 
@@ -70,7 +37,6 @@ func get_child_polygon_in_parent_space() -> PackedVector2Array:
 	for p in pts:
 		out.append(position + p) 
 	return out
-
 func polygon_width(points: PackedVector2Array) -> float:
 	if points.is_empty():
 		return 0.0
@@ -85,7 +51,6 @@ func polygon_width(points: PackedVector2Array) -> float:
 			max_x = p.x
 	
 	return max_x - min_x
-	
 func polygon_height(points: PackedVector2Array) -> float:
 	if points.is_empty():
 		return 0.0
@@ -100,7 +65,6 @@ func polygon_height(points: PackedVector2Array) -> float:
 			max_y = p.y
 	
 	return max_y - min_y
-
 func polygon_area(poly: PackedVector2Array) -> float:
 	if poly.size() < 3:
 		return 0.0
@@ -113,9 +77,34 @@ func polygon_area(poly: PackedVector2Array) -> float:
 
 	return abs(sum) * 0.5
 
+func _update_polygon()->void: 
+		var render_width = width/global_vars.x_scale
+		var render_height = height/global_vars.y_scale
+		var topl = Vector2(-render_width/2,-render_height/2)
+		var topr = Vector2(render_width/2,-render_height/2)
+		var botr = Vector2(render_width/2,render_height/2)
+		var botl = Vector2(-render_width/2,render_height/2)
+		var pts: = PackedVector2Array([topl,topr,botr,botl])
+		$Area2D/CollisionPolygon2D.polygon=pts
+	
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	fluid = get_node(fluid_path)
+	global_vars = get_node(global_var_path)
+	grav = global_vars.gravity
+	dt = global_vars.t_scale 
+	total_area = polygon_area(hull_poly.polygon)
+	fluid_drag = 0.5*global_vars.density_water_irl*2*polygon_width(hull_poly.polygon)*global_vars.x_scale
+	width = polygon_width(hull_poly.polygon)*global_vars.x_scale
+	height = polygon_height(hull_poly.polygon)*global_vars.y_scale 
+	position_irl_x = global_position.x * global_vars.x_scale 
+	position_irl_y = global_position.y * global_vars.y_scale 
+	velocity = 0.0 
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	#print("moving")
+	_update_polygon()
+	
 	dt = global_vars.t_scale 
 	var value : float = fluid.sample_surface_height_at_global_x(global_position.x)
 
